@@ -3,7 +3,7 @@
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Control de Flujo: Sentencias If e If-Else  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** Rafael Antonio Castillo Basto  
+**Estudiante:** Rafael Antonio Castillo Basto   
 **Matrícula:** 24531348  
 **Track:** C
 
