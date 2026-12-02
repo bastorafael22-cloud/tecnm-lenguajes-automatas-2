@@ -1,27 +1,53 @@
-# Entrega · Hito 1
+# Entrega — Hito 1: Léxico, parser y AST
+**Equipo:** Jesus Manuel Rangel Aviles y Rafael Antonio Castillo Basto.
+**Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
+**Fecha de preparación:** 2026-11-05.
+**Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
+**Tag previsto:** v0.1-hito1, todavía no publicado.
 
-**Repo:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2  
-**Tag:** `v0.1-hito1`.
+## Qué funciona
+`make` y `make test-hito1`. Léxico, parser y AST implementados.
+Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
-## Alcance
+## Qué falta
+Revisión de ambos integrantes, exposición y cierre de entrega con tag.
+El equipo tiene dos integrantes; la guía exige tres o cuatro.
+No se atribuyen revisiones ni commits humanos que no ocurrieron.
 
-Lexer, posiciones de tokens, parser recursivo descendente para expresiones y
-sentencias, AST y diagnósticos `S01`/`E01`. El estado de las pruebas está
-registrado en el README del proyecto.
+## Pruebas
 
-## Auditoría C-R-E-O de IA
+![Pruebas del Hito 1 en PowerShell: 4 de 4 superadas](captura_hito1_powershell.png)
 
-| Contexto | Rol | Especificación | Output | Revisión del equipo |
+Ejecución en Windows sobre la etiqueta `v0.1-hito1`, commit `5199f15`, con `tests/run.py --hito1`.
+
+
+Resultado real en Linux: **Hito 1: 4/4 pruebas superadas**.
+Suite completa: 20/20. Casos adicionales: 24/24.
+También pasan con AddressSanitizer y UndefinedBehaviorSanitizer.
+La evidencia está en docs/validacion.md; las pruebas propias están en
+pruebas_propias/run.py sin alterar las doradas.
+
+## Reparto de revisión
+Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.
+Rafael Antonio Castillo Basto: TAC, backend y pruebas.
+Ambos: documentación y pipeline completo.
+Es una propuesta de revisión pendiente; el código inicial fue generado por Codex.
+
+## Bitácora C-R-E-O de esta sesión
+| Contexto | Rol | Especificación | Output | Auditoría |
 | --- | --- | --- | --- | --- |
-| Implementación de los hitos 1–3 del compilador Lenguajito de este repositorio. | Asistente de programación y revisión. | Respetar `PROYECTO.md`, la gramática y las pruebas doradas; mantener C11, parser manual, libc y `tests/` sin cambios. | Se revisaron lexer/parser/AST y sus pruebas; se corrigió la ubicación del ejecutable para coincidir con el runner; se documentó alcance y límites. | Cambios revisables en Git; revisar el código y registrar aquí las correcciones/rechazos hechos por el equipo antes de la presentación. |
+| Completar el proyecto del fork | Asistente de implementación | C11, parser manual, gramática y tests del curso intactos | Módulos y pruebas automatizadas | Aceptación técnica condicionada a ejecución real |
+| Validar los cuatro hitos | Auditor automático | Compilar sin warnings, ejecutar pruebas y comprobar ELF | Suites oficiales, propias y sanitizadores | Se verificaron logs exitosos |
+| Revisar recuperación de errores | Depurador | Dos declaraciones inválidas deben reportar dos errores | Prueba propia encontró que se omitía la segunda | Se corrigió el parser; se rechazó dejar el primer resultado como entrega |
+| Preparar informe | Documentador | Registrar evidencia sin inventar participación ni demos | README, diseño, guion y bitácoras | Revisión y aceptación humana aún pendientes |
 
-## Evidencia
+No hubo cuatro consultas históricas separadas: los cuatro hitos se implementaron
+en una sesión integrada. Esta tabla documenta el uso real de IA.
+El equipo debe añadir qué aceptó o rechazó después de leer el código.
 
-Ejecutar `make test-hito1` desde `proyecto_integrador/`. Demo: mostrar tokens, AST
-de los tres casos del hito y un error sintáctico.
-
-## Pendientes del equipo
-
-- Completar integrantes, reparto y commits.
-- Correr la prueba en Linux/WSL y registrar el resultado real.
-- Ensayar la demo y crear/publicar el tag al cerrar la entrega.
+## Demo
+Guion disponible en docs/demo.md.
+- [x] Guion preparado.
+- [ ] Ensayada por ambos.
+- [ ] Ambos explican cualquier módulo.
+- [ ] Presentada al docente.
