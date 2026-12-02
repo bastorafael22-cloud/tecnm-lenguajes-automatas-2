@@ -1,15 +1,41 @@
 # Proyecto Integrador · Lenguajito
 
-Empieza por la **[guía del proyecto](docs/guia-proyecto.md)**: explica cómo se
-trabaja, qué se entrega en cada hito y cómo se evalúa.
+Compilador en C11 para el lenguaje definido en [gramatica.md](docs/gramatica.md).
+El binario de salida se genera en la raíz del repositorio como `lenguajito`.
 
-- Reglas y rúbrica: [`../PROYECTO.md`](../PROYECTO.md)
-- Lenguaje, AST, diagnósticos y TAC: [`docs/gramatica.md`](docs/gramatica.md)
-- Avances: [`docs/avances.md`](docs/avances.md)
-- Pruebas: [`tests/`](tests/)
+## Qué funciona
+
+- **Hito 1:** lexer con posiciones y `--tokens`; parser descendente y `--ast`;
+  errores léxicos/sintácticos `S01` y diagnósticos semánticos `E01`.
+- **Hito 2:** bloques, `if/else`, `while`, `print`; tabla de símbolos con
+  ámbitos, shadowing, inicialización, errores `E01`, `E02`, `E04` y recuperación
+  de errores de sintaxis; `--run` ejecuta el programa generado.
+- **Hito 3:** TAC para las construcciones del lenguaje, plegado de constantes y
+  eliminación iterativa de temporales muertos.
+- También está implementado `--asm` para Linux x86-64 como base del Hito 4.
+
+## Qué falta / límites conocidos
+
+- El backend y `--run` requieren Linux x86-64 con `as` y `gcc`; en Windows
+  nativo `--run` informa que requiere WSL o Linux.
+- No hay nombres de integrantes ni reparto individual documentados todavía;
+  el equipo debe completar esos datos antes de entregar.
+- Las demos y tags de entrega son responsabilidad del equipo y no se simulan
+  como realizadas en este README.
+
+## Construir y probar
+
+Desde esta carpeta:
 
 ```bash
-make            # construye ./lenguajito
-make test       # ejecuta las pruebas del curso
-make test-hito1 # solo las del Hito 1
+make
+make test-hito1
+make test-hito2
+make test-hito3
+make test
+../lenguajito tests/hito1/01_expresion.lj --ast
 ```
+
+La definición de hitos está en [PROYECTO.md](../PROYECTO.md); el estado detallado
+de las entregas está en [docs/avances.md](docs/avances.md) y las bitácoras C-R-E-O
+en `docs/entrega_hitoN.md`.
