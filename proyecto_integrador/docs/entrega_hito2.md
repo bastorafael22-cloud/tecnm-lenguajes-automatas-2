@@ -1,26 +1,52 @@
-# Entrega · Hito 2
+# Entrega — Hito 2: Sentencias, ámbitos y diagnósticos
+**Equipo:** Jesus Manuel Rangel Aviles y Rafael Antonio Castillo Basto.
+**Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
+**Fecha de preparación:** 2026-11-05.
+**Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
+**Tag previsto:** v0.2-hito2, todavía no publicado.
 
-**Repo:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2  
-**Tag:** `v0.2-hito2`.
+## Qué funciona
+`make` y `make test-hito2`. Sentencias, ámbitos y diagnósticos implementados.
+Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
-## Alcance
+## Qué falta
+Revisión de ambos integrantes, exposición y cierre de entrega con tag.
+El equipo tiene dos integrantes; la guía exige tres o cuatro.
+No se atribuyen revisiones ni commits humanos que no ocurrieron.
 
-Parser completo, ámbitos anidados y shadowing, tabla de símbolos, diagnósticos
-semánticos y ejecución mediante el binario del backend.
+## Pruebas
 
-## Auditoría C-R-E-O de IA
+![Pruebas del Hito 2 en Ubuntu: 14 de 14 superadas](captura_hito2_ubuntu.png)
 
-| Contexto | Rol | Especificación | Output | Revisión del equipo |
+Ejecución de `make test-hito2` en Ubuntu (WSL) sobre `v0.2-hito2`, commit `5199f15`.
+
+Resultado real en Linux: **Hito 2: 14/14 pruebas superadas**.
+Suite completa: 20/20. Casos adicionales: 24/24.
+También pasan con AddressSanitizer y UndefinedBehaviorSanitizer.
+La evidencia está en docs/validacion.md; las pruebas propias están en
+pruebas_propias/run.py sin alterar las doradas.
+
+## Reparto de revisión
+Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.
+Rafael Antonio Castillo Basto: TAC, backend y pruebas.
+Ambos: documentación y pipeline completo.
+Es una propuesta de revisión pendiente; el código inicial fue generado por Codex.
+
+## Bitácora C-R-E-O de esta sesión
+| Contexto | Rol | Especificación | Output | Auditoría |
 | --- | --- | --- | --- | --- |
-| Implementación de los hitos 1–3 del compilador Lenguajito de este repositorio. | Asistente de programación y revisión. | Respetar gramática, códigos de error, scopes, flujo de inicialización y pruebas sin modificar `tests/`. | Se inspeccionó el análisis semántico y se ejecutó la batería dorada disponible. | Revisar y explicar el manejo de shadowing, inicialización en ramas y recuperación antes de la demo. |
+| Completar el proyecto del fork | Asistente de implementación | C11, parser manual, gramática y tests del curso intactos | Módulos y pruebas automatizadas | Aceptación técnica condicionada a ejecución real |
+| Validar los cuatro hitos | Auditor automático | Compilar sin warnings, ejecutar pruebas y comprobar ELF | Suites oficiales, propias y sanitizadores | Se verificaron logs exitosos |
+| Revisar recuperación de errores | Depurador | Dos declaraciones inválidas deben reportar dos errores | Prueba propia encontró que se omitía la segunda | Se corrigió el parser; se rechazó dejar el primer resultado como entrega |
+| Preparar informe | Documentador | Registrar evidencia sin inventar participación ni demos | README, diseño, guion y bitácoras | Revisión y aceptación humana aún pendientes |
 
-## Evidencia
+No hubo cuatro consultas históricas separadas: los cuatro hitos se implementaron
+en una sesión integrada. Esta tabla documenta el uso real de IA.
+El equipo debe añadir qué aceptó o rechazó después de leer el código.
 
-Ejecutar `make test-hito2` desde `proyecto_integrador/`. Demo: mostrar un
-programa válido, errores semánticos y ejecución con salida esperada.
-
-## Pendientes del equipo
-
-- Completar integrantes, reparto y commits.
-- Correr la prueba en Linux/WSL y registrar el resultado real.
-- Ensayar la demo y crear/publicar el tag al cerrar la entrega.
+## Demo
+Guion disponible en docs/demo.md.
+- [x] Guion preparado.
+- [ ] Ensayada por ambos.
+- [ ] Ambos explican cualquier módulo.
+- [ ] Presentada al docente.
