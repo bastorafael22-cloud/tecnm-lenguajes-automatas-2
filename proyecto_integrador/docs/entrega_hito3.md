@@ -1,7 +1,7 @@
 # Entrega · Hito 3
 
 **Repo:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2  
-**Tag:** pendiente de crear al cerrar la entrega.
+**Tag:** `v0.3-hito3`.
 
 ## Alcance
 

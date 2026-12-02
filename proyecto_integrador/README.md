@@ -20,8 +20,12 @@ El binario de salida se genera en la raíz del repositorio como `lenguajito`.
   nativo `--run` informa que requiere WSL o Linux.
 - No hay nombres de integrantes ni reparto individual documentados todavía;
   el equipo debe completar esos datos antes de entregar.
-- Las demos y tags de entrega son responsabilidad del equipo y no se simulan
-  como realizadas en este README.
+- Las demos siguen pendientes de presentación por el equipo.
+
+Tags de entrega publicados: [`v0.1-hito1`](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/tree/v0.1-hito1),
+[`v0.2-hito2`](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/tree/v0.2-hito2) y
+[`v0.3-hito3`](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/tree/v0.3-hito3). Los tres apuntan a esta versión
+integrada; consulta las bitácoras vinculadas abajo para revisar cada alcance.
 
 ## Construir y probar
 
