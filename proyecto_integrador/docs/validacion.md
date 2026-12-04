@@ -1,4 +1,18 @@
 # Validación reproducible
+## Snapshot integrado actual
+
+Commit `a5060a2722de9d240b12e325123cc5b56bcd0c6b` en este repositorio.
+[GitHub Actions: compilación, Hitos 1–3, suite completa, pruebas propias y
+unitarias](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/runs/47386147269)
+terminó correctamente el 2026-12-04.
+
+Los targets `make test-hito1`, `make test-hito2` y `make test-hito3` ahora
+ejecutan los casos dorados y propios correspondientes. `make test` incluye la
+suite oficial, todas las pruebas propias de hitos, los casos ampliados y las
+unitarias del detector de temporales muertos.
+
+---
+
 Fecha: 2026-11-05. Revisión técnica: `058a674ce940ec9ff71e375545306224c8aeb3e5`.
 [Workflow exitoso](https://github.com/j3sus55/tecnm-lenguajes-automatas-2/actions/runs/42102391957).
 Entorno: Ubuntu x86-64, GCC, GNU as y Python 3.

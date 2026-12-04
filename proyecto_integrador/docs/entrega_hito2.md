@@ -2,7 +2,9 @@
 **Equipo:** Jesus Manuel Rangel Aviles y Rafael Antonio Castillo Basto.
 **Repositorio:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2
 **Fecha de preparación:** 2026-11-05.
-**Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
+**Estado:** implementación y pruebas listas; revisión técnica independiente en
+[revision-tecnica.md](revision-tecnica.md); lectura y firma del equipo y demo
+presencial pendientes.
 **Tag:** `v0.2-hito2` (snapshot integrado con pruebas propias; publicado el 2026-12-04).
 
 ## Qué funciona
