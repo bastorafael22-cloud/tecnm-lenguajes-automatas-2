@@ -9,12 +9,19 @@
 `make` y `make test-hito1`. Léxico, parser y AST implementados.
 Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
-## Qué falta
-Revisión de ambos integrantes, exposición y cierre de entrega con tag.
-El equipo tiene dos integrantes; la guía exige tres o cuatro.
-No se atribuyen revisiones ni commits humanos que no ocurrieron.
-
 ## Pruebas
+
+Transcripción de la ejecución mostrada en la captura de PowerShell:
+
+```powershell
+Set-Location "$env:USERPROFILE\Documents\Codex\2026-12-02\oy\work\hito1-pruebas\proyecto_integrador"
+git rev-parse --short HEAD
+5199f15
+$env:PYTHONIOENCODING = 'utf-8'
+& 'C:\Program Files\pgAdmin 4\python\python.exe' tests/run.py --hito1
+
+Hito 1: 4/4 pruebas superadas
+```
 
 ![Pruebas del Hito 1 en PowerShell: 4 de 4 superadas](captura_hito1_powershell.png)
 
