@@ -29,3 +29,7 @@ jobs:
         run: make test-hito3
       - name: Probar suite completa
         run: make test
+      - name: Probar pruebas propias
+        run: python3 tests/propias/run.py
+      - name: Unitarias de codigo muerto
+        run: python3 tests/propias/test_temporales.py
