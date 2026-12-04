@@ -34,6 +34,7 @@ test-hito4: $(BIN)
 test-propias: $(BIN)
 	python3 tests/propias/run.py
 	python3 tests/propias/test_temporales.py
+	python3 pruebas_propias/run.py
 
 clean:
 	rm -f $(BIN)

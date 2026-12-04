@@ -18,8 +18,9 @@ make test-hito4 # Hito 4
 ```
 
 Los comandos `make test-hito1`, `make test-hito2` y `make test-hito3` ejecutan
-también los casos propios correspondientes. `make test` ejecuta la suite dorada
-y todas las pruebas propias, incluidas las unitarias de temporales muertos.
+también los casos propios correspondientes. `make test` ejecuta la suite dorada,
+los casos propios por hito, las pruebas de integración adicionales de
+`pruebas_propias/` y las unitarias de temporales muertos.
 
 ## Qué hay aquí
 
