@@ -12,6 +12,9 @@ Repositorio oficial del curso de **Lenguajes y Autómatas II** del Tecnológico 
 3. Sigue el ciclo **El Artesano** $\to$ **El Científico** $\to$ **El Auditor** hasta ver `TODO EN VERDE` en el *harness*.
 4. Copia la plantilla de `plantillas/auditoria_sesionXX.md` a `auditorias/auditoria_sesionXX.md` en tu Fork, adjunta la salida del *harness* y realiza el commit.
 
+Los cuadernos de las sesiones 01–30 y sus bitácoras con resultados están en el
+[índice de laboratorios](laboratorios/bitacora-verificacion-01-30.md).
+
 ---
 
 ## 🧭 Cómo está armada cada sesión

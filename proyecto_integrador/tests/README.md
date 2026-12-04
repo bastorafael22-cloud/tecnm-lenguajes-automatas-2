@@ -17,6 +17,10 @@ make test-hito3 # Hito 3
 make test-hito4 # Hito 4
 ```
 
+Los comandos `make test-hito1`, `make test-hito2` y `make test-hito3` ejecutan
+también los casos propios correspondientes. `make test` ejecuta la suite dorada
+y todas las pruebas propias, incluidas las unitarias de temporales muertos.
+
 ## Qué hay aquí
 
 | Carpeta | Qué prueba | Cómo |
@@ -32,6 +36,6 @@ Los códigos de error (`S01`, `E01`, `E02`, `E04`) están definidos en
 
 ## Agregar pruebas propias
 
-Crea tus programas en otra carpeta (por ejemplo `tests/propias/`) y ejecuta tu
-propio script. Las carpetas `validos/`, `invalidos/`, `hito1/` y `tac/` son
-doradas: se comparan contra la especificación, no contra tu implementación.
+Las pruebas adicionales están en [`propias/`](propias/). Agrega ahí casos con
+expectativas hermanas (`.ast`, `.tac`, `.err`, `.out`, etc.). Las carpetas
+`validos/`, `invalidos/`, `hito1/` y `tac/` son doradas y se mantienen intactas.
