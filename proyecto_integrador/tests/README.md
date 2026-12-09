@@ -31,6 +31,7 @@ los casos propios por hito, las pruebas de integración adicionales de
 | `validos/*.lj` | programas correctos | `--run` comparado con `.out` |
 | `invalidos/*.lj` | errores semánticos | `--check` con código y línea |
 | `tac/*.lj` | plegado de constantes | `--tac` sin operaciones entre constantes |
+| `propias/hito4/01_backend.lj` | programa anidado del test de backend; expectativa en `.out` | `make test-hito4` en Linux |
 | `propias/test_backend.py` | ensamblado, enlace, ELF64 x86-64 y `--run` | `make test-hito4` en Linux |
 
 Los códigos de error (`S01`, `E01`, `E02`, `E04`) están definidos en

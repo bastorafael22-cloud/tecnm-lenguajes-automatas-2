@@ -65,9 +65,10 @@ código muerto" del Hito 3). Está cubierto por `test_temporales.py` (8 unitaria
 
 ### Hito 4 - backend y ELF
 
-`test_backend.py` comprueba que `--asm` emita el esqueleto AT&T esperado,
-ensambla y enlaza el programa, valida ELF64 x86-64 con `file` y `readelf`,
-ejecuta el ELF y compara su salida con `08_anidado.out`. Tambien comprueba que
+`hito4/01_backend.lj` y su `.out` son el caso propio de backend. `test_backend.py`
+comprueba que `--asm` emita el esqueleto AT&T esperado, ensambla y enlaza el
+programa, valida ELF64 x86-64 con `file` y `readelf`, ejecuta el ELF y compara
+su salida con la expectativa. Tambien comprueba que
 `--run` produzca la misma salida. Este caso requiere Linux x86-64 y se ejecuta
 con `make test-hito4` y en GitHub Actions.
 

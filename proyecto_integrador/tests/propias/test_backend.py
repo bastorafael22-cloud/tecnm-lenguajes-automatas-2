@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "lenguajito"
-SOURCE = ROOT / "tests" / "validos" / "08_anidado.lj"
+SOURCE = ROOT / "tests" / "propias" / "hito4" / "01_backend.lj"
 EXPECTED = SOURCE.with_suffix(".out").read_text(encoding="utf-8")
 
 
