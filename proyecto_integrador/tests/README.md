@@ -17,7 +17,7 @@ make test-hito3 # Hito 3
 make test-hito4 # Hito 4
 ```
 
-Los comandos `make test-hito1`, `make test-hito2` y `make test-hito3` ejecutan
+Los comandos `make test-hito1` a `make test-hito4` ejecutan
 también los casos propios correspondientes. `make test` ejecuta la suite dorada,
 los casos propios por hito, las pruebas de integración adicionales de
 `pruebas_propias/` y las unitarias de temporales muertos.
@@ -31,6 +31,7 @@ los casos propios por hito, las pruebas de integración adicionales de
 | `validos/*.lj` | programas correctos | `--run` comparado con `.out` |
 | `invalidos/*.lj` | errores semánticos | `--check` con código y línea |
 | `tac/*.lj` | plegado de constantes | `--tac` sin operaciones entre constantes |
+| `propias/test_backend.py` | ensamblado, enlace, ELF64 x86-64 y `--run` | `make test-hito4` en Linux |
 
 Los códigos de error (`S01`, `E01`, `E02`, `E04`) están definidos en
 [`docs/gramatica.md`](../docs/gramatica.md).

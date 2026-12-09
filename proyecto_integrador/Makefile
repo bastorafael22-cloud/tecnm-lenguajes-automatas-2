@@ -30,10 +30,12 @@ test-hito3: $(BIN)
 
 test-hito4: $(BIN)
 	python3 tests/run.py --hito4
+	python3 tests/propias/test_backend.py
 
 test-propias: $(BIN)
 	python3 tests/propias/run.py
 	python3 tests/propias/test_temporales.py
+	python3 tests/propias/test_backend.py
 	python3 pruebas_propias/run.py
 
 clean:

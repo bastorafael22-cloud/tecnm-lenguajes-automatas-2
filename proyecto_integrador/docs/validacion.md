@@ -11,6 +11,13 @@ ejecutan los casos dorados y propios correspondientes. `make test` incluye la
 suite oficial, todas las pruebas propias de hitos, los casos ampliados y las
 unitarias del detector de temporales muertos.
 
+## Hito 4
+
+`make test-hito4` ejecuta las 16 pruebas doradas y una integración propia del
+backend: verifica AT&T, ensambla y enlaza, confirma ELF64 x86-64 con `file` y
+`readelf`, compara la salida del ejecutable y valida `--run`. El resultado de
+Linux se publica en [GitHub Actions](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/workflows/proyecto-integrador.yml).
+
 ---
 
 Fecha: 2026-11-05. Revisión técnica: `058a674ce940ec9ff71e375545306224c8aeb3e5`.
