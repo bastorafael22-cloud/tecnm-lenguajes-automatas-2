@@ -5,7 +5,7 @@
 **Estado:** implementación y pruebas listas; revisión técnica independiente en
 [revision-tecnica.md](revision-tecnica.md); lectura y firma del equipo y demo
 presencial pendientes.
-**Tag:** `v1.0-hito4` (snapshot de Hito 4; se publica tras pasar CI el 2026-12-09).
+**Tag:** `v1.0-hito4` (snapshot Hito 4 publicado el 2026-12-09 tras pasar CI).
 
 ## Qué funciona
 `make` y `make test-hito4`. Backend x86-64 y ELF implementados.
@@ -21,6 +21,8 @@ pruebas_propias/run.py sin alterar las doradas.
 La prueba propia actual de Hito 4 valida el ensamblador AT&T, el enlace, ELF64
 x86-64 con `file` y `readelf`, y la salida del binario y de `--run`. Se ejecuta
 con `make test-hito4`; el resultado actualizado se publica en [validacion.md](validacion.md).
+En el CI del snapshot actual pasaron las 16 pruebas doradas y la prueba propia
+de backend (1/1).
 
 ## Reparto de revisión
 Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.

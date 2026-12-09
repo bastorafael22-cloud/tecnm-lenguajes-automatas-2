@@ -1,10 +1,10 @@
 # Validación reproducible
 ## Snapshot integrado actual
 
-Commit `a5060a2722de9d240b12e325123cc5b56bcd0c6b` en este repositorio.
+Commit `cea6708aef8b2c754efcf9f18dd392f093424200` en este repositorio.
 [GitHub Actions: compilación, Hitos 1–3, suite completa, pruebas propias y
-unitarias](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/runs/47386147269)
-terminó correctamente el 2026-12-04.
+unitarias](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/runs/48322800452)
+terminó correctamente el 2026-12-09.
 
 Los targets `make test-hito1`, `make test-hito2` y `make test-hito3` ahora
 ejecutan los casos dorados y propios correspondientes. `make test` incluye la
@@ -16,7 +16,8 @@ unitarias del detector de temporales muertos.
 `make test-hito4` ejecuta las 16 pruebas doradas y una integración propia del
 backend: verifica AT&T, ensambla y enlaza, confirma ELF64 x86-64 con `file` y
 `readelf`, compara la salida del ejecutable y valida `--run`. El resultado de
-Linux se publica en [GitHub Actions](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/workflows/proyecto-integrador.yml).
+Linux en el snapshot `cea6708` fue 16/16 doradas + 1/1 propia, todas superadas.
+[Ver GitHub Actions](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/runs/48322800452).
 
 ---
 
