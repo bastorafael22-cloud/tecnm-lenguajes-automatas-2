@@ -144,34 +144,29 @@ Caso                               esperado:              obtenido:             
 [ 1] bloques_arena(1000, 32, 4096)      esperado: 8            obtenido: 8            OK
 [ 2] bloques_arena(10, 32, 1024)        esperado: 1            obtenido: 1            OK
 [ 3] bloques_arena(0, 32, 4096)         esperado: 0            obtenido: 0            OK
-[ 4] fugas_en_log("m f")                esperado: 0            obtenido: 0            OK
-[ 5] fugas_en_log("m m f")              esperado: 1            obtenido: 1            OK
-[ 6] fugas_en_log("f")                  esperado: -1           obtenido: -1           OK
+[ 4] bloques_arena(3, 6, 10)            esperado: 3            obtenido: 3            OK
+[ 5] bloques_arena(1, 11, 10)           esperado: -1           obtenido: -1           OK
+[ 6] fugas_en_log(espacios mixtos)      esperado: 0            obtenido: 0            OK
+[ 7] fugas_en_log("m f")                esperado: 0            obtenido: 0            OK
+[ 8] fugas_en_log("m m f")              esperado: 1            obtenido: 1            OK
+[ 9] fugas_en_log("f")                  esperado: -1           obtenido: -1           OK
 
-RESULTADO: 6/6 pruebas superadas
+RESULTADO: 9/9 pruebas superadas
 TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion39.md
 ```
 
-* [ ] Caso base y límites superados sin *Crash*.
-* [ ] No existen accesos fuera de límites ni *Memory Leaks*.
-* [ ] La complejidad teórica coincide con la implementada.
 
-### Reporte Crítico
+La misma salida de 9/9 se obtuvo compilando y ejecutando `ia_sesion39_c.c`.
 
-*¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
+* [x] Harness ampliado compilado con gcc C11 y -Wall -Wextra -Werror; 9/9 casos pasan en cada implementacion.
+* [x] Revision estatica: fugas_en_log libera la copia en retornos normales y de error; bloques_arena no reserva memoria.
+* [x] Complejidad revisada: bloques_arena es O(1); fugas_en_log es O(n) en tiempo y espacio.
 
-> Al revisar la implementación de la IA encontré que el cálculo de `bloques_arena()` no considera correctamente los objetos cuyo tamaño no divide exactamente el tamaño del bloque.
->
-> Por ejemplo, si tenemos 3 objetos de 6 bytes y bloques de 10 bytes, cada bloque solamente puede almacenar un objeto completo. Por lo tanto, se necesitan 3 bloques. Sin embargo, la fórmula utilizada por la IA suma los bytes totales y divide entre el tamaño del bloque, por lo que devuelve 2.
->
-> Detecté este problema mediante el análisis de la fórmula y un caso de prueba adicional que no aparece en los seis ejercicios originales del harness.
->
-> La solución consiste en calcular primero cuántos objetos completos caben en cada bloque mediante `bloque / tamano` y después redondear hacia arriba la división del número de objetos entre esa capacidad. Esta corrección queda pendiente de implementarse y probarse en el código actualizado.
->
-> También observé que la función `fugas_en_log()` utiliza `malloc()` y `free()` correctamente en los caminos normales y en los errores detectados. Sin embargo, las seis pruebas no comprueban todos los casos posibles, como cadenas con tokens separados por tabulaciones o espacios adicionales. Por eso es recomendable ampliar el harness.
->
-> Aunque las dos implementaciones obtuvieron 6/6 pruebas superadas, esto demuestra que pasan los casos proporcionados, no que estén libres de todos los errores posibles.
+### Reporte Critico
 
+El caso 3 objetos de 6 bytes en bloques de 10 bytes revelo que la formula anterior redondeaba el total de bytes y devolvia 2, aunque cada bloque solo admite un objeto completo. Corregi ambas implementaciones para calcular objetos_por_bloque = bloque / tamano y redondear hacia arriba el numero de objetos entre esa capacidad. Si un objeto no cabe, se devuelve -1.
+
+Agregue al harness el contraejemplo, el objeto demasiado grande y una bitacora separada con tabulador y salto de linea. Ambas implementaciones dieron 9/9, compiladas con gcc C11, -Wall -Wextra -Werror. La revision de memoria fue estatica; no se ejecuto un detector de fugas.
 ---
 
 **Firma digital:** [Usuario de GitHub]

@@ -179,21 +179,13 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion38.md
 
 La implementación manual (`artesano_sesion38_c.c`) y la implementación de IA (`ia_sesion38_c.c`) superaron las seis pruebas del harness. Ambas ejecuciones terminaron correctamente con un resultado de 6/6 pruebas superadas.
 
-* [ ] Caso base y límites superados sin *Crash*.
-* [ ] No existen accesos fuera de límites ni *Memory Leaks*.
-* [ ] La complejidad teórica coincide con la implementada.
+* [x] Harness compilado con gcc C11 y -Wall -Wextra -Werror; ambas implementaciones completaron 6/6 casos sin crash.
+* [x] Revision estatica: la copia se libera en el camino normal y en todos los retornos tras reservar; si malloc falla no queda memoria asignada.
+* [x] Complejidad revisada: codigo_salida es O(1); simbolos_sin_resolver es O(n) en tiempo y espacio.
 
-### Reporte Crítico
+### Reporte Critico
 
-*¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
-
-> Al revisar el código de IA identifiqué que no se contempla de manera específica el caso en que `strdup()` falle al reservar memoria. Actualmente, cuando ocurre esa situación, la función devuelve `0`, el mismo resultado que se utiliza cuando no existen símbolos indefinidos.
->
-> Esto podría provocar que un error de asignación de memoria se confunda con una tabla que no contiene símbolos pendientes de resolver.
->
-> La implementación ya libera correctamente la memoria cuando termina el procesamiento y contempla cadenas nulas y vacías. Para mejorarla, sería conveniente definir una forma de distinguir un error de memoria de un resultado válido y agregar pruebas adicionales para diferentes espacios en blanco, saltos de línea y fallos de asignación.
->
-> No fue necesario modificar el código para superar el harness, ya que las seis pruebas proporcionadas se ejecutaron correctamente. La mejora propuesta consiste en fortalecer el manejo de errores y ampliar los casos de prueba.
+La limitacion detectada es que un fallo de malloc devuelve 0, igual que una tabla sin simbolos pendientes. El contrato no define un codigo para falta de memoria, asi que no cambie la interfaz. Revise los caminos de liberacion y ejecute ambas implementaciones con gcc C11 y -Wall -Wextra -Werror: las dos dieron 6/6 y codigo de salida 0. La revision de fugas fue estatica; no se ejecuto un detector de fugas.
 
 ---
 
